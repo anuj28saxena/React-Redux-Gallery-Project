@@ -25,9 +25,14 @@ const ResultGrid = () => {
                               type: 'photo',
                               title: item.alt_description,
                               thumbnail: item.urls.thumb ,
-                              src: item.urls.full ,
-
+                              src: item.urls.small ,
+                              url: item.links.html
                          }))
+
+                         console.log(res.results);
+                         
+
+
                     }
                     if(activeTab == 'videos'){
                          let res = await fetchVideos(query)
@@ -37,7 +42,7 @@ const ResultGrid = () => {
                               title: item.user.name || 'video' ,
                               thumbnail: item.image ,
                               src: item.video_files[0].link  ,
-
+                              url: item.url     
                          }))
                     }
                     
@@ -52,14 +57,14 @@ const ResultGrid = () => {
           getData()
      },[query,activeTab])
 
-     if(error) return <h1>Error</h1>
-     if(loading) return <h1>Loading</h1>
+     if(error) return <h1 className='text-2xl text-center transition'>Error in Loading the required Search query</h1>
+     if(loading) return <h1 className='text-2xl text-center transition'>Loading.......</h1>
 
      return (
-       <div className='flex w-full flex-wrap justify-center gap-5 overflow-auto py-5 px-10'>
+       <div className='flex w-full flex-wrap justify-start gap-5 overflow-auto py-5 px-10'>
           { results.map((item,idx)=> {
-               return <div className='w-[calc(20%-20px*4/5)] aspect-square bg-white' key={idx}>
-                         <ResultCard item={item} />
+               return <div className='w-[calc(20%-20px*4/5)] aspect-square' key={idx}>
+                              <ResultCard item={item} />
                     </div> 
 
           }) }

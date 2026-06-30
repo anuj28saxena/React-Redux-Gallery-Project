@@ -1,21 +1,23 @@
 import React from 'react'
-import { fetchPhotos, fetchVideos } from './api/mediaApi'
-import SearchBar from './components/SearchBar';
-import Tabs from './components/Tabs';
-import ResultGrid from './components/ResultGrid';
+import HomePage from './pages/HomePage';
+import { Routes, Route } from 'react-router-dom';
+import CollectionPage from './pages/CollectionPage';
+import { ToastContainer } from 'react-toastify';
+import Navbar from './components/Navbar';
+
 
 const App = () => {
+  return ( 
+    <div className='w-full min-h-screen h-full bg-gray-950 text-white'>
 
-  async function getPhotos(){
-    const data = await fetchPhotos('cat');
-    console.log(data.results);
-  }
+     <Navbar />
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/collection" element={< CollectionPage />} />
+      </Routes>
 
-  return (
-    <div className='w-full bg-gray-950 text-white'>
-      <SearchBar />
-      <Tabs />
-      <ResultGrid />
+      <ToastContainer />  
+
     </div>
   )
 }
